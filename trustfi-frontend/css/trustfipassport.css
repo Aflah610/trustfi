@@ -1,0 +1,92 @@
+/* trustfipassport.css — organized & human-written */
+
+/* variables */
+:root{
+  --primary:#007AFF;
+  --primary-dark:#0051D5;
+  --muted:#6b7280;
+  --bg:#f5f7fa;
+  --card-bg:#ffffff;
+  --success:#10b981;
+  --danger:#ef4444;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:var(--bg)}
+.container{max-width:1200px;margin:0 auto;padding:1.25rem}
+
+/* header */
+.site-header{position:sticky;top:0;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.04);z-index:40}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{width:48px;height:48px}
+.mono{font-family:monospace}
+
+/* skip */
+.skip-link{position:absolute;left:0;top:-48px;background:var(--primary);color:#fff;padding:0.5rem 0.75rem;border-radius:0 0 6px 0;font-weight:600}
+.skip-link:focus{top:0}
+
+/* layout grid */
+.main-grid{display:grid;grid-template-columns:1fr 420px;gap:1.25rem;padding-top:1rem}
+@media (max-width:960px){.main-grid{grid-template-columns:1fr}}
+.left-col{min-width:0}
+.right-col{min-width:0}
+
+/* hero */
+.hero .stat-value{color:var(--primary)}
+
+/* cards */
+.card{background:var(--card-bg);border-radius:12px;padding:1rem;box-shadow:0 6px 20px rgba(2,6,23,0.06);border:1px solid rgba(0,122,255,0.04)}
+.card + .card{margin-top:0.75rem}
+
+/* status badges */
+.status{display:inline-block;padding:0.5rem 0.75rem;border-radius:8px;font-weight:700}
+.badge-unverified{background:#fee2e2;color:var(--danger)}
+.badge-pending{background:#fff7ed;color:#92400e}
+.badge-verified{background:#ecfdf5;color:#065f46}
+
+/* inputs + upload */
+.input{width:100%;padding:0.75rem;border-radius:8px;border:1px solid #e6e6e6}
+.upload{border:2px dashed #e6e6e6;border-radius:10px;padding:0.85rem;text-align:center;color:var(--muted);cursor:pointer}
+
+/* buttons */
+.btn{padding:0.6rem 0.9rem;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff}
+.btn-secondary{background:#f3f4f6;color:#111}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.12);color:inherit}
+.btn-toggle{background:transparent;border:none;font-weight:700}
+
+/* toast */
+.toast-container{position:fixed;top:1rem;right:1rem;z-index:60;display:flex;flex-direction:column;gap:0.75rem;max-width:360px}
+.toast{background:#fff;padding:0.8rem;border-radius:10px;box-shadow:0 8px 30px rgba(2,6,23,0.12);display:flex;gap:0.75rem;align-items:flex-start;border-left:4px solid var(--primary)}
+.toast .title{font-weight:700}
+.toast .msg{color:var(--muted)}
+
+/* wallet dot */
+.wallet-dot{width:10px;height:10px;border-radius:50%;background:var(--danger);display:inline-block}
+.wallet-dot.connected{background:var(--success);box-shadow:0 0 0 8px rgba(16,185,129,0.06)}
+
+/* passport card - large right column style (matches second photo) */
+.passport-card{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  padding:1.25rem;border-radius:12px;color:#fff;box-shadow:0 12px 40px rgba(0,82,210,0.15);
+  display:flex;flex-direction:column;justify-content:space-between;height:100%;
+  min-height:320px;transition:transform .35s ease,opacity .35s ease;
+}
+.passport-card .passport-top{display:flex;justify-content:space-between;align-items:flex-start}
+.passport-logo{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.score-bar{height:10px;background:rgba(255,255,255,0.18);border-radius:999px;overflow:hidden}
+.score-fill{height:100%;background:var(--success);width:0%;transition:width .6s}
+
+/* collapsed placeholder */
+.passport-collapsed{background:#fff;padding:0.75rem;border-radius:8px;box-shadow:0 6px 20px rgba(2,6,23,0.06);text-align:center}
+
+/* responsive: move card below on small screens */
+@media (max-width:960px){
+  .passport-card{position:relative;width:100%}
+}
+
+/* small helpers */
+.tx-link{color:#e6f0ff;text-decoration:underline}
+.lookup-result{background:#fff;padding:0.75rem;border-radius:8px}
+.mono{font-family:monospace}
